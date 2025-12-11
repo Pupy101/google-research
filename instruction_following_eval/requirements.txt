@@ -1,4 +1,6 @@
-absl
+absl-py
 langdetect
 nltk
 immutabledict
+gigachat
+tqdm

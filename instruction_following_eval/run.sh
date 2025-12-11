@@ -13,11 +13,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+python -m instruction_following_eval.generate_pro
 
+FILE=./instruction_following_eval/data/input_respose_giga_pro.jsonl
+if [ -f $FILE ]; then
+  python -m instruction_following_eval.evaluation_main \
+    --input_data=./instruction_following_eval/data/input_data.jsonl \
+    --input_response_data=$FILE \
+    --output_dir=./instruction_following_eval/data/
+fi
 
-python3 -m instruction_following_eval.evaluation_main \
-  --input_data=./instruction_following_eval/data/input_data.jsonl \
-  --input_response_data=./instruction_following_eval/data/input_response_data_gpt4_20231107_145030.jsonl \
-  --output_dir=./instruction_following_eval/data/
+python -m instruction_following_eval.generate_max
+
+FILE=./instruction_following_eval/data/input_respose_giga_max.jsonl
+if [ -f $FILE ]; then
+  python -m instruction_following_eval.evaluation_main \
+    --input_data=./instruction_following_eval/data/input_data.jsonl \
+    --input_response_data=$FILE \
+    --output_dir=./instruction_following_eval/data/
+fi
 
 exit 0
